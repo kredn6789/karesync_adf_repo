@@ -8,6 +8,9 @@
 		"parameters": {
 			"folder": {
 				"type": "string"
+			},
+			"container": {
+				"type": "string"
 			}
 		},
 		"annotations": [],
@@ -17,6 +20,10 @@
 				"type": "AzureBlobFSLocation",
 				"folderPath": {
 					"value": "@dataset().folder",
+					"type": "Expression"
+				},
+				"fileSystem": {
+					"value": "@dataset().container",
 					"type": "Expression"
 				}
 			}
