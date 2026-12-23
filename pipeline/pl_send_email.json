@@ -78,7 +78,7 @@
 				"typeProperties": {
 					"variableName": "email_subject",
 					"value": {
-						"value": "@{pipeline().globalParameters.env} | @{if(greater(activity('Check overall failed count').output.firstRow, 0), 'FAILED', 'SUCCESS')} | KARESYNC MASTER RUN",
+						"value": "@{pipeline().globalParameters.env} | @{if(greater(activity('Check overall failed count').output.firstRow.count, 0), 'FAILED', 'SUCCESS')} | KARESYNC MASTER RUN",
 						"type": "Expression"
 					}
 				}
@@ -99,7 +99,7 @@
 					"source": {
 						"type": "AzureSqlSource",
 						"sqlReaderQuery": {
-							"value": "select count(*) from ctrl.audit_log where adf_run_id = '@{pipeline().parameters.adf_run_id}' and status != 'SUCCESS'",
+							"value": "select count(*) as count from ctrl.audit_log where adf_run_id = '@{pipeline().parameters.adf_run_id}' and status != 'SUCCESS'",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00",
@@ -149,7 +149,7 @@
 				"typeProperties": {
 					"variableName": "logic_apps_body",
 					"value": {
-						"value": "{\n   \"subject\"  : @{variables('email_subject')}\n   \"email_recepients\": @{pipeline().globalParameters.email_recepient}\n   \"body_header\": @{variables('body_header')}\n   \"body_footer\": @{variables('body_footer')}\n   \"status_table\": activity('Read all table status').output.values\n}",
+						"value": "{\n   \"subject\"  : @{variables('email_subject')}\n   \"email_recepients\": @{pipeline().globalParameters.email_recepient}\n   \"body_header\": @{variables('body_header')}\n   \"body_footer\": @{variables('body_footer')}\n   \"status_table\": @{activity('Read all table status').output.value}\n}",
 						"type": "Expression"
 					}
 				}
