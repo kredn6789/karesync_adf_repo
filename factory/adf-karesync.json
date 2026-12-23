@@ -1,0 +1,12 @@
+{
+	"name": "adf-karesync",
+	"properties": {
+		"globalParameters": {
+			"email_recepient": {
+				"type": "string",
+				"value": "kredn6789@gmail.com"
+			}
+		}
+	},
+	"location": "eastus"
+}
